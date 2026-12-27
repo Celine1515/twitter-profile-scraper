@@ -1,0 +1,52 @@
+# X Twitter Profile Timeline Scraper
+
+> The X Twitter Profile Timeline Scraper is a Twitter profile scraper on Apify. Paste X handles or profile links and it exports their tweets with likes, reposts, replies and views. It can also collect replies, media, mentions, profile details, followers and following. No X login is needed.
+
+## Facts
+* Actor name: social_developer/x-twitter-profile-timeline-scraper
+* Run it: https://apify.com/social_developer/x-twitter-profile-timeline-scraper
+* MCP server: https://mcp.apify.com/?tools=social_developer/x-twitter-profile-timeline-scraper
+* Pricing: It costs $0.60 per 1,000 results, plus the Apify platform usage of the run. A very small start fee also applies to each run.
+* Website: https://celine1515.github.io/twitter-profile-scraper/
+* Documentation: https://github.com/Celine1515/twitter-profile-scraper
+
+## Input
+* paste: Handles or profile links, one per line.
+* collect: tweets, auto, replies, media, likes, mentions, about, followers, following or verified_followers.
+* maxItems: Limit for each profile. Default 100.
+* fromDate: Keep posts on or after this day.
+* toDate: Keep posts on or before this day.
+* sort: latest or top.
+* replies: How replies are treated in the timeline.
+* reposts: Include, hide or keep only reposts.
+* media: Limit to posts with certain media or text only.
+* language: Keep posts in one language.
+* minLikes: Drop posts below this many likes.
+* verifiedOnly: Keep verified accounts only.
+
+## Example input
+{"paste": "@NASA\nhttps://x.com/ISRO", "collect": "tweets", "maxItems": 100}
+
+## Output fields
+* inputProfile: The profile you entered
+* username: Handle
+* name: Display name
+* followersCount: Followers
+* followingCount: Following
+* verified: Verification status
+* tweetId: Tweet ID
+* text: Tweet text
+* likeCount: Likes
+* retweetCount: Reposts
+* replyCount: Replies
+* viewCount: Views
+* createdAt: Publish time
+* url: Link to the tweet
+* bio: Bio on people rows
+* itemType: tweet, user or skip
+
+## Limitations
+* Accepts profiles only. Tweet links, hashtags and searches are skipped.
+* Protected accounts cannot be read.
+* Date filters apply to tweet results only.
+* How far back a timeline goes depends on what X makes available.
